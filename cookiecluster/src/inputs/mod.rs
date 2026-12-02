@@ -557,6 +557,6 @@ mod tests {
     };
     // ARM64 should use m7g/m6g instances
     let config = inputs.to_configuration().unwrap();
-    assert!(config.default_instance_types.contains(&"m7g.xlarge".to_string()));
+    assert!(config.default_instance_types.iter().any(|i| i == "m7g.xlarge"));
   }
 }

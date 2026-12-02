@@ -75,7 +75,7 @@ mod tests {
   fn test_get_starter_templates_returns_lowercase() {
     let config = load_embedded_templates().unwrap();
     let templates = get_starter_templates(&config);
-    assert!(templates.contains(&"default".to_string()));
+    assert!(templates.iter().any(|i| i == "default"));
     for name in &templates {
       assert_eq!(name, &name.to_lowercase());
     }

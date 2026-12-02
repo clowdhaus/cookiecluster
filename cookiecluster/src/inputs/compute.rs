@@ -78,7 +78,7 @@ pub fn limit_instances_selected(
 pub fn instance_storage_supported(instance_types: &[String], ami_type: &ami::AmiType) -> bool {
   let known_instances: Vec<_> = instance::INSTANCE_TYPES
     .iter()
-    .filter(|instance| instance_types.contains(&instance.instance_type.to_string()))
+    .filter(|instance| instance_types.iter().any(|i| i == instance.instance_type))
     .collect();
   // If no instance types matched, storage is not supported
   let instance_types_support =
